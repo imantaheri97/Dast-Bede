@@ -1,0 +1,17 @@
+name: Publish 1.1 beta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['dist/SHA256SUMS.txt']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd dist && sha256sum -c SHA256SUMS.txt
+      - run: gh release create v1.1.0-beta.1 dist/*.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Dast Bede 1.1 beta | دست بده" --notes-file RELEASE.md
+        env:
+          GH_TOKEN: ${{ github.token }}

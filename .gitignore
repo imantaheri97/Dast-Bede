@@ -1,0 +1,6 @@
+/smoke/
+/release/*.exe
+/src/*.g.resources
+/tests/*.exe
+/testdeps/
+/run-*/

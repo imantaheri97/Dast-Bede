@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/logo.png"><title>دست بده | Dast Bede</title>
+<style>
+@font-face{font-family:v;src:url(/font.ttf)}
+*{box-sizing:border-box}body{font:15px/1.8 v,sans-serif;background:#f4f7f6;color:#153833;margin:0 auto;padding:22px 18px;max-width:570px}
+header,.line{display:flex;align-items:center;gap:12px}header{margin:6px 0 20px}header strong{font-size:24px}small,p{color:#516964;font-size:14px;margin:5px 0}header small{margin-right:auto;direction:ltr;letter-spacing:1px}
+i,button,label{background:#006f5b;color:white;padding:10px 16px;border-radius:13px;font:inherit;display:inline-block;text-align:center;border:0;cursor:pointer}i{font:26px Arial;padding:7px 11px}
+section{background:white;border:1px solid #dce6e3;border-radius:21px;padding:18px;margin:14px 0}
+h2{font-size:18px;margin:0 0 9px}label{background:#e3f3ee;color:#00614e;flex:1}button:disabled{opacity:.5}#pin{display:block;font:bold 35px monospace;letter-spacing:6px;color:#006f5b;text-align:center;padding:15px}
+.row{border-top:1px solid #e2ebe7;margin-top:14px;padding-top:12px;overflow-wrap:anywhere}.row button{padding:5px 14px;margin-right:auto}.row bdi{flex:1}.row small{display:block}
+footer{font-size:13px;color:#805028}#err{color:#a43528}input{display:none}
+body{background:linear-gradient(160deg,#e5eeff,#f6f8fd 55%) fixed;color:#162a50;min-height:100vh;padding:20px 16px}header{margin-bottom:16px}header small{font-size:13px;color:#115c58;background:#d6f6e9;padding:4px 13px;border-radius:30px;letter-spacing:0}
+section{box-shadow:0 6px 24px #1c53920c;border:1px solid #dae3f5;padding:20px}h2{display:flex;align-items:center;gap:10px;margin-bottom:14px}h2:before{content:'↑';font: bold 21px Arial;background:#e7f0ff;color:#1953cf;border-radius:12px;width:34px;line-height:34px;text-align:center}section:last-child h2:before{content:'↓';background:#d8f6f1;color:#067e74}#join h2:before{display:none}#pin{color:#144ed2;background:#eff4ff;border-radius:14px;margin-bottom:16px}
+small,p{color:#506080}button{background:#164ed0;min-height:44px}label{background:#eaf0ff;color:#1646ae}button:disabled{opacity:.55}.row{border-color:#e0e7f4}.row small{font-size:13px}.row bdi{font-weight:600}progress{margin:6px 0;width:100%;height:7px;accent-color:#1c62f3}#list{color:#41527a;font-size:14px}#err:not(:empty){background:#fff2ef;padding:12px;border-radius:12px}footer{text-align:center}main>p{font-size:13px}button:active,label:active{transform:scale(.98)}
+</style>
+<header><img src="/logo.png" width="46" height="46" alt=""><strong>دست بده</strong><small id="badge">اتصال…</small></header>
+<div id="err" role="alert"></div>
+<section id="join"><h2>اتصال به ویندوز</h2><b id="pin" dir="ltr">…</b><p>اگر کد دو دستگاه یکی است، روی ویندوز «تأیید اتصال» را بزنید.</p></section>
+<main hidden><p>هنگام انتقال، Safari را باز و صفحه را روشن نگه دارید.</p>
+<section><h2>ارسال به ویندوز</h2>
+<div class="line"><label for="pick">عکس، فیلم یا فایل</label><input multiple type="file" id="pick"><button id="send" disabled>ارسال</button></div>
+<div id="uploads"></div></section>
+<section><h2>دریافت از ویندوز</h2><p>بعد از دانلود، پوشهٔ Downloads را در Files بررسی کنید.</p><div id="list"></div></section></main>
+<footer>انتقال رمزنگاری نشده؛ فقط روی شبکهٔ خانگیِ مورد اعتماد</footer>
+<script src="/app.js"></script></html>
+

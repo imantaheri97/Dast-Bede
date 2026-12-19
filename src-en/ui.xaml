@@ -1,0 +1,57 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Dast Bede" Width="550" Height="710" MinWidth="410" MinHeight="460" WindowStartupLocation="CenterScreen" Background="#F0F5FF" Foreground="#132D57" FlowDirection="LeftToRight" FontSize="15" UseLayoutRounding="True">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="#1854D7"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="18,9"/><Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="11" x:Name="box"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Opacity" Value=".82"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="light" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#E7F0FF"/><Setter Property="Foreground" Value="#1646AE"/></Style>
+<Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+<Style TargetType="Border" x:Key="card"><Setter Property="Background" Value="White"/><Setter Property="Padding" Value="20"/><Setter Property="Margin" Value="0,0,0,12"/><Setter Property="CornerRadius" Value="18"/><Setter Property="BorderBrush" Value="#DAE4F6"/><Setter Property="BorderThickness" Value="1"/></Style>
+</Window.Resources>
+<DockPanel Name="Root" Margin="23,18">
+<DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+<Image Name="Brand" Width="46" Height="46" FlowDirection="LeftToRight"/>
+<TextBlock Text="Dast Bede" FontSize="25" FontWeight="Bold" Margin="12,0"/>
+<TextBlock Text="EN   /   1.1" FlowDirection="LeftToRight" HorizontalAlignment="Right" Foreground="#526585"/>
+</DockPanel>
+<StackPanel DockPanel.Dock="Bottom">
+<TextBlock Name="Error" Foreground="#A43528" TextAlignment="Center"/>
+<TextBlock Text="Unencrypted transfer. Use only on a trusted home network." Foreground="#805028" FontSize="13" Margin="0,8,0,0" TextAlignment="Center"/>
+</StackPanel>
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<StackPanel>
+<Border Style="{StaticResource card}"><StackPanel>
+<DockPanel><Button Name="Stop" DockPanel.Dock="Right" Background="#FAEAE6" Foreground="#963F30" Padding="14,6">Disconnect</Button><Button Name="Renew" DockPanel.Dock="Right" Style="{StaticResource light}" Margin="0,0,8,0" Padding="12,6">New code</Button><TextBlock Name="TitleLine" FontSize="17" FontWeight="Bold"/></DockPanel>
+<StackPanel Name="Setup">
+<TextBlock Margin="0,10,0,16" Foreground="#526585">Connect your iPhone and PC to the same router. Ethernet works too.</TextBlock>
+<TextBlock>Local network</TextBlock>
+<ComboBox Name="Nets" FlowDirection="LeftToRight" Padding="9" Margin="0,5,0,18"/>
+<Button Name="Start" Height="49" FontSize="17">Start connection</Button>
+</StackPanel>
+<StackPanel Name="Scan">
+<Image Name="Qr" FlowDirection="LeftToRight" Width="210" Height="210" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+<DockPanel><Button Name="Copy" DockPanel.Dock="Right" Style="{StaticResource light}" Padding="12,6">Copy link</Button>
+<TextBox Name="Link" IsReadOnly="True" FlowDirection="LeftToRight" VerticalContentAlignment="Center" Margin="8,0,0,0" BorderThickness="0" FontSize="13"/></DockPanel>
+<TextBlock Margin="0,12,0,0" Foreground="#526585" FontSize="13">Scan with Camera and open in Safari. If unreachable, check guest isolation and private network firewall permissions.</TextBlock>
+</StackPanel>
+<StackPanel Name="Pair">
+<TextBlock Name="Pin" FontSize="39" TextAlignment="Center" Foreground="#1854D7" FlowDirection="LeftToRight"/>
+<TextBlock Margin="0,0,0,14" TextAlignment="Center">Confirm only if the same code appears on your iPhone.</TextBlock>
+<Button Name="Confirm">Confirm connection</Button>
+</StackPanel>
+<TextBlock Name="Clock" Foreground="#526585" FontSize="13" Margin="0,8,0,0"/>
+</StackPanel></Border>
+<Border Name="SendCard" Style="{StaticResource card}"><StackPanel>
+<DockPanel><Button Name="Choose" DockPanel.Dock="Right">Choose files</Button><TextBlock FontSize="18" FontWeight="Bold" Foreground="#1546B5">↑   Send to iPhone</TextBlock></DockPanel>
+<TextBlock Margin="0,6" Foreground="#526585">Tap Download in Safari and check Files.</TextBlock>
+<StackPanel Name="Sent"/>
+</StackPanel></Border>
+<Border Style="{StaticResource card}" Name="ReceiveCard"><StackPanel>
+<DockPanel><Button Name="Browse" DockPanel.Dock="Right" Style="{StaticResource light}">Change folder</Button><TextBlock FontSize="18" FontWeight="Bold" Foreground="#057566">↓   Receive from iPhone</TextBlock></DockPanel>
+<TextBlock Name="Folder" FlowDirection="LeftToRight" Margin="0,12,0,4" Foreground="#526585" FontSize="14"/>
+<StackPanel Name="Received"/>
+</StackPanel></Border>
+</StackPanel></ScrollViewer>
+</DockPanel></Window>
