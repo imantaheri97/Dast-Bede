@@ -42,3 +42,7 @@ Outputs are release/DastBede.exe and release/DastBede-EN.exe. Shared assets live
 
 ![Windows Persian edition](desktop.png)
 ![Mobile WebKit test](mobile.png)
+
+## License
+
+Dast Bede is available under the [MIT License](LICENSE). See the separate licenses for [QRCoder](release/NOTICE.txt) and [Vazirmatn](release/OFL.txt).
